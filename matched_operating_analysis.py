@@ -166,7 +166,7 @@ def main():
     for name,color in zip(NAMES,('#62748a','#c87532','#237a72')):
         rec,prec,ap=curves[name]; ci=output['average_precision'][name]['confidence_interval']
         caption=f'{name}: AP {ap:.4f}' + (f' [{ci[0]:.4f}, {ci[1]:.4f}]' if ci else ' [CI undefined]')
-        ax.step(rec,prec,where='post',label=caption,color=color,lw=1.8)
+        ax.step(rec,prec,where='pre',label=caption,color=color,lw=1.8)
     ax.axhline(y.mean(),color='gray',linestyle='--',label=f'Prevalence {y.mean():.4f}')
     ax.set(xlim=(0,1),ylim=(0,1.02),xlabel='Recall',ylabel='Precision',title='English test set: precision–recall curves')
     ax.legend(loc='lower left',fontsize=9); ax.grid(alpha=.2); fig.tight_layout()
